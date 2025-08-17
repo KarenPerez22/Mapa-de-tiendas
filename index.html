@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuentra Tu Maquillaje de Calidad</title>
+    <!-- Incluimos Tailwind CSS para un diseño moderno y responsivo.
+         Es un framework de CSS que nos permite diseñar rápidamente usando clases predefinidas. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para el cuerpo y la fuente principal.
+           Usamos la fuente 'Inter' para un look limpio y profesional. */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf8f7; /* Un fondo muy suave, casi blanco, con un toque de rosa */
+            min-height: 100vh; /* Asegura que el body ocupe al menos toda la altura de la vista */
+            display: flex;
+            flex-direction: column;
+        }
+        /* Personalizamos el scroll suave para una mejor experiencia de navegación */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Estilo para el contenedor del mapa para asegurar que se vea bien */
+        .map-container iframe {
+            width: 100%;
+            height: 400px; /* Altura fija para el mapa */
+            border-radius: 1rem; /* Bordes redondeados para el iframe del mapa */
+            border: none; /* Quitamos el borde por defecto del iframe */
+        }
+        /* Ajuste para el contenido principal para dar espacio al header fijo */
+        main {
+            padding-top: 80px; /* Espacio para que el contenido no quede debajo del header fijo */
+            flex-grow: 1; /* Permite que el contenido principal ocupe el espacio restante */
+        }
+    </style>
+    <!-- Incluimos Font Awesome para iconos bonitos y fáciles de usar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Cargamos la fuente Inter de Google Fonts para darle un estilo consistente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sección de Encabezado (Header): La parte superior de nuestra página.
+         Utiliza colores pastel de rosa y terracota para el gradiente. -->
+    <header class="bg-gradient-to-r from-rose-200 to-orange-100 shadow-md py-4 px-6 fixed w-full z-10 top-0">
+        <nav class="container mx-auto flex justify-between items-center">
+            <!-- Logotipo de la página: Texto en un tono rosa más oscuro. -->
+            <a href="#" class="text-2xl font-bold text-rose-800 flex items-center">
+                <!-- Icono de brillo en tono rosa vibrante. -->
+                <i class="fas fa-sparkles mr-2 text-rose-600"></i> PielAutentica
+            </a>
+            <!-- Menú de navegación (simple para esta página). -->
+            <ul class="flex space-x-6">
+                <li><a href="#mapa" class="text-rose-700 hover:text-rose-900 font-semibold transition duration-300">Mapa de Tiendas</a></li>
+                <li><a href="#productos" class="text-rose-700 hover:text-rose-900 font-semibold transition duration-300">Busca Productos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal de la Página -->
+    <main class="bg-rose-50 py-12">
+        <div class="container mx-auto px-6">
+
+            <!-- Sección del Mapa de Tiendas Cercanas -->
+            <section id="mapa" class="mb-12 p-8 bg-white rounded-xl shadow-lg border-t-4 border-rose-300">
+                <h2 class="text-4xl font-bold text-center text-rose-700 mb-8">Nuestras Tiendas Aliadas</h2>
+                <p class="text-lg text-gray-700 mb-6 text-center">
+                    Descubre las tiendas de maquillaje de calidad y certificado más cercanas a ti. Haz clic en los puntos para más información.
+                </p>
+
+                <!-- Contenedor del mapa (simulado con un iframe de Google Maps).
+                     Nota: Para una funcionalidad de "cercanas" real, necesitarías usar la API de Google Maps
+                     con geolocalización del usuario y una base de datos de tiendas. Este es un embed general. -->
+                <div class="map-container mb-4">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.972304892465!2d-78.48202278453535!3d-0.20780449980967067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902972986f0a1e3b%3A0xb3c3e2f9d5e3f4e1!2sQuito%2C%20Ecuador!5e0!3m2!1ses!2s!4v1678912345678!5m2!1ses!2s"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-lg shadow-md">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-600 text-center italic">
+              
+                </p>
+            </section>
+
+            <!-- Sección de Búsqueda de Productos -->
+            <section id="productos" class="p-8 bg-white rounded-xl shadow-lg border-t-4 border-orange-300">
+                <h2 class="text-4xl font-bold text-center text-rose-700 mb-8">Busca Tu Maquillaje Ideal</h2>
+                <p class="text-lg text-gray-700 mb-6 text-center">
+                    Encuentra productos por nombre, tipo (base, labial) o por tipo de piel (seca, grasa, sensible).
+                </p>
+
+                <!-- Formulario de búsqueda -->
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <input type="text" id="searchInput" placeholder="Ej: Labial rojo, base para piel seca, máscara..."
+                        class="flex-grow p-3 border border-rose-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 text-gray-700">
+                    <button id="searchButton"
+                        class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-search mr-2"></i> Buscar
+                    </button>
+                </div>
+
+                <!-- Resultados de búsqueda -->
+                <div id="searchResults" class="space-y-6">
+                    <!-- Aquí se cargarán los resultados de la búsqueda dinámicamente con JavaScript -->
+                    <p class="text-center text-gray-600">Usa el buscador para encontrar productos de calidad y certificados.</p>
+                </div>
+                <p class="text-sm text-gray-600 mt-6 text-center italic">
+        
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Sección de Pie de Página (Footer): Información de contacto y derechos de autor -->
+    <footer class="bg-rose-800 text-white py-8 px-6 mt-auto">
+        <div class="container mx-auto text-center">
+            <p class="mb-4 text-lg">Conéctate con nosotros:</p>
+            <div class="flex justify-center space-x-6 mb-6 text-2xl">
+                <a href="#" class="hover:text-rose-200 transition duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-rose-200 transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-rose-200 transition duration-300"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-sm">&copy; 2025 PielAutentica. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para la interactividad de la búsqueda -->
+    <script>
+        // Este bloque de JavaScript maneja la interactividad de la búsqueda de productos.
+
+        // Obtenemos referencias a los elementos del DOM que vamos a manipular.
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchResults = document.getElementById('searchResults');
+
+        // Datos de ejemplo para las tiendas y productos.
+        // En una aplicación real, estos datos se cargarían desde una base de datos (backend)
+        // o una API, no estarían codificados directamente aquí.
+        const storesData = [
+            {
+                name: "Esencia Natural Beauty",
+                address: "Av. de los Shyris 123, Quito",
+                products: [
+                    { name: "Base Mineral Luminosa", price: "$42.50", skin_type: "Seca, Normal", certified: true },
+                    { name: "Máscara de Pestañas Vegana", price: "$25.00", skin_type: "Todo tipo", certified: true },
+                    { name: "Labial Hidratante Rosa Pastel", price: "$19.99", skin_type: "Todo tipo", certified: true },
+                    { name: "Serum Iluminador con Vitamina C", price: "$55.00", skin_type: "Normal, Opaca", certified: true }
+                ]
+            },
+            {
+                name: "Botánica Glamour",
+                address: "Calle La Pinta 456, Guayaquil",
+                products: [
+                    { name: "Corrector de Imperfecciones Orgánico", price: "$32.00", skin_type: "Mixta, Grasa", certified: true },
+                    { name: "Polvo Translúcido de Arroz", price: "$28.50", skin_type: "Grasa", certified: true },
+                    { name: "Delineador Líquido Negro Intenso", price: "$22.00", skin_type: "Todo tipo", certified: true },
+                    { name: "Bálsamo Labial Tono Terracota", price: "$16.50", skin_type: "Todo tipo", certified: true }
+                ]
+            },
+            {
+                name: "Pureza Cosmética",
+                address: "Av. 24 de Mayo 789, Cuenca",
+                products: [
+                    { name: "Crema Hidratante con SPF Natural", price: "$48.00", skin_type: "Seca, Sensible", certified: true },
+                    { name: "Blush en Crema Durazno", price: "$29.00", skin_type: "Normal, Seca", certified: true },
+                    { name: "Set de Sombras Tonos Tierra", price: "$59.00", skin_type: "Todo tipo", certified: true }
+                ]
+            },
+            {
+                name: "Belleza Consciente Store",
+                address: "Centro Comercial El Jardín, Local 50, Quito",
+                products: [
+                    { name: "Base de Cobertura Completa FPS 30", price: "$45.00", skin_type: "Normal, Mixta", certified: true },
+                    { name: "Polvo Fijador Invisible", price: "$30.00", skin_type: "Todo tipo", certified: true },
+                    { name: "Mascara Voluminizadora Natural", price: "$24.00", skin_type: "Todo tipo", certified: true },
+                    { name: "Tinte Labial Larga Duración", price: "$21.00", skin_type: "Todo tipo", certified: true }
+                ]
+            }
+        ];
+
+        /**
+         * Función que renderiza los resultados de la búsqueda en la página.
+         * Filtra los productos basados en una consulta del usuario y muestra las tiendas que los ofrecen.
+         * @param {string} query - El texto de búsqueda ingresado por el usuario.
+         */
+        function renderSearchResults(query) {
+            // Convertimos la consulta a minúsculas para que la búsqueda no distinga entre mayúsculas y minúsculas.
+            const lowerCaseQuery = query.toLowerCase();
+            let resultsHtml = ''; // Esta variable acumulará el HTML de los resultados.
+            let foundResults = false; // Bandera para saber si se encontró al menos un resultado.
+
+            // Iteramos sobre cada tienda en nuestros datos de ejemplo.
+            storesData.forEach(store => {
+                // Filtramos los productos de la tienda actual que coinciden con la consulta.
+                const matchingProducts = store.products.filter(product =>
+                    // Comprobamos si el nombre del producto O el tipo de piel apto incluyen la consulta.
+                    product.name.toLowerCase().includes(lowerCaseQuery) ||
+                    product.skin_type.toLowerCase().includes(lowerCaseQuery)
+                );
+
+                // Si esta tienda tiene productos que coinciden con la búsqueda:
+                if (matchingProducts.length > 0) {
+                    foundResults = true; // Actualizamos la bandera.
+                    // Construimos el HTML para la tienda y sus productos coincidentes.
+                    resultsHtml += `
+                        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-orange-300">
+                            <h4 class="text-xl font-semibold text-rose-700 mb-2">
+                                <i class="fas fa-store mr-2 text-orange-400"></i>${store.name}
+                            </h4>
+                            <p class="text-gray-600 mb-3"><i class="fas fa-map-marker-alt mr-2 text-rose-400"></i> ${store.address}</p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                    `;
+                    // Agregamos cada producto coincidente a la lista de la tienda.
+                    matchingProducts.forEach(product => {
+                        resultsHtml += `
+                            <li>
+                                <span class="font-medium">${product.name}</span>: ${product.price}
+                                <span class="text-sm text-gray-500">(Apto para: ${product.skin_type})</span>
+                            </li>
+                        `;
+                    });
+                    resultsHtml += `
+                            </ul>
+                        </div>
+                    `;
+                }
+            });
+
+            // Si no se encontraron resultados y la consulta no estaba vacía, mostramos un mensaje.
+            if (!foundResults && query !== "") {
+                resultsHtml = `<p class="text-center text-gray-600 p-4 bg-white rounded-lg shadow-md">
+                                ¡Oops! No encontramos productos o tiendas que coincidan con "${query}". <br> Intenta con otro término (ej. "base", "piel seca", "labial").
+                               </p>`;
+            } else if (query === "") {
+                // Si la consulta está vacía, mostramos el mensaje de bienvenida inicial.
+                resultsHtml = `<p class="text-center text-gray-600">Usa el buscador para encontrar productos de calidad y certificados.</p>`;
+            }
+
+            // Actualizamos el contenido del div de resultados en la página.
+            searchResults.innerHTML = resultsHtml;
+        }
+
+        // Añadimos un 'event listener' al botón de búsqueda para que active la función de búsqueda al hacer clic.
+        searchButton.addEventListener('click', () => {
+            const query = searchInput.value.trim(); // Obtenemos el valor del input, eliminando espacios al inicio y al final.
+            renderSearchResults(query); // Llamamos a la función para mostrar los resultados.
+        });
+
+        // Opcional: Permitir que la búsqueda se active también al presionar la tecla "Enter" en el campo de texto.
+        searchInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                searchButton.click(); // Simula un clic en el botón de búsqueda.
+            }
+        });
+
+        // Al cargar la página, puedes opcionalmente llamar a renderSearchResults('')
+        // para mostrar una lista inicial o un mensaje de bienvenida.
+        // renderSearchResults(''); // Descomentar para mostrar el mensaje inicial al cargar.
+
+    </script>
+</body>
+</html>
